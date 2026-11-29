@@ -1,0 +1,45 @@
+name: Build and release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # CI=false so existing ESLint warnings do not fail the build
+      - run: npm run build
+        env:
+          CI: 'false'
+
+      - name: Package build
+        run: |
+          mv build subjective-tests
+          zip -r subjective-tests.zip subjective-tests
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subjective-tests
+          path: subjective-tests.zip
+
+      - name: Publish release asset
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: subjective-tests.zip
+          generate_release_notes: true
