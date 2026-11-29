@@ -25,7 +25,7 @@ server {
 
 ## Development
 
-This interface is tested under node.js v21.4.0 and react v18.2.0. Install [node.js](https://nodejs.org/en/) and run `npm install` inside the repository folder.
+This interface is built with node.js v24 and react v18.2.0. Install [node.js](https://nodejs.org/en/) and run `npm install` inside the repository folder.
 
 The test configuration lives in `public/subjective_test_config.json`.
 
